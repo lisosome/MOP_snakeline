@@ -1,0 +1,8 @@
+##INFO=<ID=END,Number=1,Type=Integer,Description="End position of the variantdescribed in this record">
+##INFO=<ID=AF,Number=1,Type=Float,Description="Allele frequency">
+##INFO=<ID=AC,Number=1,Type=Integer,Description="Allele count">
+##INFO=<ID=AN,Number=1,Type=Integer,Description="Allele number">
+##INFO=<ID=SC,Number=1,Type=Integer,Description="Number of samples carrying the SV allele">
+##INFO=<ID=DPR,Number=1,Type=Float,Description="Mean ratio of read depth in CNV region to that in its flanking regions">
+##INFO=<ID=SR,Number=1,Type=Float,Description="Mean ratio of breakpoints from soft-clipped reads in the read depth at the window">
+##INFO=<ID=DPS,Number=1,Type=Float,Description="Mean ratio of 50-bp-window-fractions with inconsistent DPR">

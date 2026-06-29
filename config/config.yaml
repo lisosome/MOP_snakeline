@@ -1,0 +1,66 @@
+---
+# Defining paths
+proj_name: "FVG_SV_BATCH003"
+pipe_mode: "BATCH"
+cov_mode: "HC"
+
+paths:
+  samples: "/orfeo/cephfs/scratch/burlo/nardone/FVG_SV/resources/manifest_FVG_SV_BATCH003.tsv"
+  baseout: "/orfeo/cephfs/scratch/burlo/nardone/FVG_SV/output/BATCH_MODE/BATCH003"
+  log_dir: "/orfeo/cephfs/scratch/burlo/nardone/FVG_SV/output/BATCH_MODE/BATCH003/single_job_logs"
+  bench_dir: "/orfeo/cephfs/scratch/burlo/nardone/FVG_SV/output/BATCH_MODE/BATCH003/benchmarks"
+  ref_dir: "/orfeo/LTS/burlo/LT_storage/shared/resources/hgRef/GRCh38.p13"
+  reference: "/orfeo/LTS/burlo/LT_storage/shared/resources/hgRef/GRCh38.p13/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set.fna"
+  alt_ref: "/fast/burlo/fcrudele/resources/hgRef/hg38/Homo_sapiens_assembly38.fasta"
+  contigs: "/orfeo/LTS/burlo/LT_storage/shared/resources/hgRef/GRCh38.p13/GCA_000001405.15_GRCh38_full_plus_hs38d1_analysis_set_contigs.bed.gz"
+  sif: "/orfeo/LTS/burlo/LT_storage/nardone/software/MOPline/mopline_sand"
+  sif_sand: "/orfeo/LTS/burlo/LT_storage/nardone/software/MOPline/mopline_sand"
+  svafotate_bed: "/orfeo/LTS/burlo/LT_storage/shared/resources/svafotate/SVAFotate_core_SV_popAFs.GRCh38.v4.1.bed.gz"
+  tmp_dir: "/fast/burlo/nardone"
+  bind_path: "/orfeo"
+
+cadd_config:
+  snakefile: "/orfeo/LTS/burlo/LT_storage/nardone/software/CADD-SV/Snakefile"
+  dataset:
+    - TESTING
+
+algorithms:
+  inGAP:
+    jar: "/opt/local/tools/inGAP.jar"
+    script: "/orfeo/LTS/burlo/LT_storage/nardone/software/MOPline/MOPline/scripts/run_SVcallers/convert_inGAP_vcf.pl"
+    run: "/orfeo/cephfs/home/burlo/nardone/pipelines/MOP_snakeline/scripts/MOPline/scripts/run_SVcallers/run_inGAP.pl"
+  cnvpytor:
+    cnv_env: "../envs/cnvpytor.yaml"
+    cnvnator_chrom: "chr1 chr2 chr3 chr4 chr5 chr6 chr7 chr8 chr9 chr10 chr11 chr12 chr13 chr14 chr15 chr16 chr17 chr18 chr19 chr20 chr21 chr22 chrX chrY"
+    script: "/orfeo/LTS/burlo/LT_storage/nardone/software/MOPline/MOPline/scripts/run_SVcallers/run_CNVnator.pl"
+    cnvnator_bin: "/opt/local/tools/cnvnator"
+    root_dir: "/opt/local/tools/root"
+  manta:
+    manta_env: "../envs/manta.yaml"
+    script: "/orfeo/LTS/burlo/LT_storage/nardone/software/MOPline/MOPline/scripts/run_SVcallers/convert_Manta_vcf.pl"
+  matchclips:
+    bin: "/opt/local/tools/matchclips"
+    run: "/orfeo/cephfs/home/burlo/nardone/pipelines/MOP_snakeline/scripts/MOPline/scripts/run_SVcallers/run_MATCHCLIP.pl"
+    script: "/orfeo/cephfs/home/burlo/nardone/pipelines/MOP_snakeline/scripts/MOPline/scripts/run_SVcallers/convert_MATCHCLIP_vcf.pl"
+  melt:
+    script: "/orfeo/cephfs/home/burlo/nardone/pipelines/MOP_snakeline/scripts/MOPline/scripts/run_SVcallers/run_MELT.pl"
+    jar: "/orfeo/cephfs/home/burlo/nardone/pipelines/MOP_snakeline/scripts/MELTv2.2.2/MELT.jar"
+    lib: "/orfeo/cephfs/home/burlo/nardone/pipelines/MOP_snakeline/scripts/MELTv2.2.2/me_refs/Hg38"
+    gene: "/orfeo/cephfs/home/burlo/nardone/pipelines/MOP_snakeline/scripts/MELTv2.2.2/add_bed_files/Hg38/Hg38.genes.bed"
+    bowtie2: "/orfeo/LTS/burlo/LT_storage/nardone/software/bowtie2-2.5.4-linux-x86_64/bowtie2"
+  whamg:
+    script: "/orfeo/cephfs/home/burlo/nardone/pipelines/MOP_snakeline/scripts/MOPline/scripts/run_SVcallers/convert_Wham_vcf.pl"
+    sing_path: "/opt/local/tools/whamg"
+  delly:
+    script: "/orfeo/cephfs/home/burlo/nardone/pipelines/MOP_snakeline/scripts/MOPline/scripts/run_SVcallers/convert_DELLY_vcf.pl"
+  lumpy:
+    lumpy_scripts: "/orfeo/cephfs/home/burlo/nardone/pipelines/MOP_snakeline/scripts/lumpy-sv/scripts"
+    convert_script: "/orfeo/cephfs/home/burlo/nardone/pipelines/MOP_snakeline/scripts/MOPline/scripts/run_SVcallers/convert_Lumpy_vcf.pl"
+  softsv:
+    bin: "/opt/local/tools/SoftSV"
+    convert_script: "/orfeo/cephfs/home/burlo/nardone/pipelines/MOP_snakeline/scripts/MOPline/scripts/run_SVcallers/convert_SoftSV_vcf.pl"
+
+joint_call:
+  mopline: "/orfeo/cephfs/home/burlo/nardone/pipelines/MOP_snakeline/scripts/MOPline/mopline"
+  multiLR: "/orfeo/cephfs/home/burlo/nardone/pipelines/MOP_snakeline/scripts/MOPline/scripts/multiLR.R"
+  create_cov_script: "/orfeo/cephfs/home/burlo/nardone/pipelines/MOP_snakeline/scripts/MOPline/scripts/create_coverage_file_bam_single.pl"

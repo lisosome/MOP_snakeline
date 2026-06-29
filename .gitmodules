@@ -1,0 +1,3 @@
+[submodule "scripts/lumpy-sv"]
+	path = scripts/lumpy-sv
+	url = https://github.com/arq5x/lumpy-sv.git

@@ -1,0 +1,7 @@
+# MELT executable bundle (large binary, obtain separately)
+scripts/MELTv2.2.2/
+
+# lumpy-sv (managed as a submodule, see .gitmodules)
+scripts/lumpy-sv/
+
+*.log

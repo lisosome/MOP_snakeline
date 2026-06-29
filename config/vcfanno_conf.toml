@@ -1,0 +1,24 @@
+[[annotation]]
+file="/fast/burlo/fcrudele/resources/SV_database/sv_af_beds/SVAFotate_core_SV_popAFs.GRCh38.bed.gz"
+columns=[8, 64, 7]
+names=["SV_AF","EUR_AF","SV_ID"]
+ops=["max", "max","uniq"]
+
+#[[annotation]]
+#file="/fast/burlo/fcrudele/resources/SV_database/sv_af_beds/TOPMed.GRCh38.bed.gz"
+#columns=[8, 64, 7]
+#names=["TOPMED_AF","TOPMED_EUR_AF","TOPMED_SV_ID"]
+#ops=["max", "max","uniq"]
+
+#[[annotation]]
+# file="/fast/burlo/fcrudele/resources/SV_database/1K_Genomes/ALL.wgs.mergedSV.v8.20130502.svs.genotypes.GRCh38.vcf.gz"
+ #fields=["AF", "EUR_AF"]
+ #names=["1k_GEN_AF", "1k_EUR_AF"]
+ #ops=["self", "self"]
+
+[[annotation]]
+file="/fast/burlo/nardone/prescored_variants.tsv.gz"
+columns=[6]
+names=["CADD_SV"]
+ops=["max"]
+
