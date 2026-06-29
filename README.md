@@ -176,7 +176,7 @@ MOP-Snakeline/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/<your-org>/MOP-Snakeline.git
+git clone https://github.com/lisosome/MOP_snakeline.git
 cd MOP-Snakeline
 git submodule update --init
 ```
@@ -422,32 +422,6 @@ Use `cov_mode: "LC"` for low-coverage cohorts; this switches MOPline to the `mer
 ```
 
 Log files are written to `log_dir` and benchmark TSVs to `bench_dir`, mirroring the same directory hierarchy.
-
----
-
-## Resource Requirements
-
-Rules declare SLURM-aware resources (`partition`, `mem_mb`, `cpus_per_task`, `runtime`). Typical per-rule allocations:
-
-| Stage | Typical memory | Typical CPUs | Partition |
-|---|---|---|---|
-| BAM preparation | 100 GB | 20 | THIN |
-| Chromosome splitting | 72 GB | 12 | THIN |
-| DELLY | 48 GB | 8 | THIN |
-| Manta calling | 48 GB | 8 | THIN |
-| Lumpy | 72 GB | 12 | THIN |
-| CNVnator | 80 GB | 4 | THIN |
-| inGAP | 105 GB | 5 | THIN |
-| MATCHCLIP | 60 GB | 10 | THIN |
-| Whamg | 48 GB | 8 | THIN |
-| SoftSV | 48 GB | 8 | THIN |
-| MELT | 48 GB | 8 | THIN |
-| Merging / joint calling | 48 GB | 8 | THIN |
-| SMC genotyping | 96 GB | 16 | THIN |
-| MOPline annotation | 120 GB | 12 | EPYC |
-| SVAFotate | 192 GB | 24 | EPYC |
-
-`runtime` is set to 5760 minutes (4 days) for all rules. Adjust these values in the individual `.smk` files if your cluster enforces tighter limits.
 
 ---
 
